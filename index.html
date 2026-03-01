@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇲🇾 馬來西亞 10天9夜 旅遊計劃</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #4A90C4;
+  --blue-dark: #3578a8;
+  --teal: #2E8B7A;
+  --teal-dark: #256e60;
+  --sky: #A8D5E8;
+  --mint: #7EC8B8;
+  --dark: #1A1A2E;
+  --black: #0D0D0D;
+  --white: #F0F4F8;
+  --cream: #E8F0F7;
+  --shadow: 4px 4px 0px var(--black);
+  --shadow-lg: 6px 6px 0px var(--black);
+  --shadow-xl: 8px 8px 0px var(--black);
+  --border: 2.5px solid var(--black);
+  --radius: 16px;
+  --sw: 260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  color:var(--black);
+  background:var(--cream);
+  background-image:radial-gradient(circle at 15% 20%,rgba(74,144,196,.1) 0%,transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(46,139,122,.08) 0%,transparent 40%);
+  min-height:100vh;
+}
+
+/* LAYOUT */
+.shell{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sw);flex-shrink:0;
+  background:var(--dark);border-right:var(--border);
+  box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;
+  z-index:200;overflow-y:auto;
+  transition:left .25s ease;
+}
+.sb-logo{padding:22px 20px 18px;border-bottom:2px solid rgba(255,255,255,.1);}
+.sb-logo-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:var(--sky);line-height:1.25;}
+.sb-logo-sub{font-size:10px;color:rgba(168,213,232,.55);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.sb-badges{padding:12px 20px;border-bottom:2px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:5px;}
+.sb-badge{background:rgba(74,144,196,.2);border:1.5px solid rgba(74,144,196,.45);color:var(--sky);padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;}
+.sb-nav{padding:14px 10px;flex:1;}
+.sb-section{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(168,213,232,.35);padding:0 8px;margin:14px 0 6px;}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 12px;border-radius:12px;cursor:pointer;
+  color:rgba(240,244,248,.6);font-weight:600;font-size:14px;
+  transition:all .14s;border:2px solid transparent;margin-bottom:3px;
+}
+.nav-item:hover{background:rgba(255,255,255,.08);color:white;}
+.nav-item.active{background:var(--blue);color:white;border-color:var(--black);box-shadow:var(--shadow);}
+.nav-icon{font-size:17px;width:22px;text-align:center;}
+.sb-footer{padding:14px 18px;border-top:2px solid rgba(255,255,255,.06);}
+.rate-pill{background:rgba(46,139,122,.18);border:1.5px solid rgba(46,139,122,.38);border-radius:10px;padding:9px 12px;}
+.rate-pill-row{display:flex;justify-content:space-between;font-size:11px;color:rgba(168,213,232,.75);font-weight:600;margin-bottom:3px;}
+.rate-pill-val{font-family:'Syne',sans-serif;font-weight:800;color:var(--mint);}
+
+/* MOBILE TOPBAR */
+.m-topbar{
+  display:none;background:var(--dark);border-bottom:var(--border);
+  padding:11px 16px;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:300;box-shadow:var(--shadow);
+}
+.m-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--sky);}
+.hamburger{
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);
+  border-radius:8px;padding:5px 9px;cursor:pointer;font-size:17px;color:white;
+}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;}
+.overlay.open{display:block;}
+.mob-sidebar{
+  position:fixed;top:0;left:-300px;width:var(--sw);height:100%;
+  background:var(--dark);border-right:var(--border);z-index:500;
+  overflow-y:auto;transition:left .25s ease;
+}
+.mob-sidebar.open{left:0;}
+
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;min-height:100vh;}
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* PAGE HEADER */
+.ph{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);
+  border-bottom:var(--border);padding:26px 36px;
+  position:relative;
+}
+.ph::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none;}
+.ph-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:white;position:relative;z-index:1;}
+.ph-sub{font-size:13px;color:rgba(255,255,255,.75);font-weight:600;margin-top:5px;position:relative;z-index:1;}
+
+/* CONTENT AREA */
+.ca{padding:26px 34px;max-width:1280px;}
+
+/* HOME */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.stat-card{background:var(--white);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:18px 20px;transition:all .12s;}
+.stat-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-xl);}
+.stat-icon{font-size:28px;margin-bottom:8px;}
+.stat-label{font-size:10px;font-weight:700;color:#888;letter-spacing:1px;text-transform:uppercase;}
+.stat-value{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-top:4px;}
+
+.six-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.gc{
+  background:var(--white);border:var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);padding:22px 18px;cursor:pointer;
+  transition:all .12s;min-height:138px;display:flex;flex-direction:column;
+  justify-content:space-between;overflow:hidden;
+}
+.gc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0px var(--black);}
+.gc:active{transform:translate(3px,3px);box-shadow:2px 2px 0px var(--black);}
+.gc.wide{grid-column:span 2;}
+.gc-icon{font-size:34px;line-height:1;}
+.gc-label{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;margin-top:9px;}
+.gc-sub{font-size:11px;font-weight:600;color:#777;margin-top:2px;}
+.gc.c-blue{background:var(--blue);color:white;}.gc.c-blue .gc-sub{color:rgba(255,255,255,.7);}
+.gc.c-teal{background:var(--teal);color:white;}.gc.c-teal .gc-sub{color:rgba(255,255,255,.7);}
+.gc.c-sky{background:var(--sky);}
+.gc.c-mint{background:var(--mint);}
+.gc.c-dark{background:var(--dark);color:white;}.gc.c-dark .gc-sub{color:rgba(168,213,232,.6);}
+.gc.c-yellow{background:#FFE566;}
+
+.trip-strip{display:flex;align-items:flex-end;margin-top:12px;gap:12px;}
+.prog-bg{flex:1;background:rgba(0,0,0,.15);border:1.5px solid rgba(0,0,0,.2);border-radius:10px;height:8px;overflow:hidden;}
+.prog-fill{height:100%;background:white;border-radius:10px;width:100%;}
+.days-box{background:var(--black);color:var(--sky);padding:8px 14px;border-radius:12px;text-align:center;flex-shrink:0;}
+.days-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;display:block;}
+.days-lbl{font-size:9px;font-weight:600;}
+
+.pet-frame{border:var(--border);border-radius:10px;background:var(--sky);height:62px;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:var(--shadow);margin-top:8px;cursor:pointer;}
+.pet-dots{display:flex;gap:5px;justify-content:center;margin-top:6px;}
+.pet-dot{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.15);border:1.5px solid var(--black);cursor:pointer;transition:background .2s;}
+.pet-dot.active{background:var(--black);}
+
+.quick-band{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px;}
+.qi{background:var(--dark);border:var(--border);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;color:white;}
+.qi-label{font-size:10px;font-weight:600;color:rgba(168,213,232,.55);text-transform:uppercase;letter-spacing:1px;}
+.qi-val{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--mint);margin-top:4px;}
+
+/* ITINERARY */
+.itin-layout{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 116px);}
+.day-panel{background:var(--white);border-right:var(--border);padding:18px 0;overflow-y:auto;max-height:calc(100vh - 116px);position:sticky;top:0;}
+.dp-title{font-family:'Syne',sans-serif;font-weight:800;font-size:11px;color:#999;letter-spacing:2px;text-transform:uppercase;padding:0 18px 10px;}
+.day-chip{display:flex;align-items:center;gap:11px;padding:11px 18px;cursor:pointer;transition:all .12s;border-left:4px solid transparent;}
+.day-chip:hover{background:rgba(74,144,196,.07);}
+.day-chip.active{background:rgba(74,144,196,.11);border-left-color:var(--blue);}
+.dc-num{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;background:var(--white);border:2px solid var(--black);border-radius:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0px var(--black);flex-shrink:0;transition:all .1s;}
+.day-chip.active .dc-num{background:var(--blue);color:white;}
+.dc-info{}
+.dc-label{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}
+.dc-city{font-size:11px;color:#888;font-weight:600;margin-top:1px;}
+
+.tl-area{padding:26px 30px;overflow-y:auto;}
+.tl-day-hdr{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.tl-day-badge{background:var(--blue);color:white;border:var(--border);border-radius:10px;padding:4px 13px;font-size:13px;box-shadow:var(--shadow);}
+.tl-city-tag{font-size:13px;color:#888;font-weight:600;}
+.tl-item{display:flex;gap:14px;margin-bottom:18px;}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:54px;flex-shrink:0;}
+.tl-time{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);background:var(--mint);border:2px solid var(--black);border-radius:8px;padding:4px 4px;width:54px;text-align:center;box-shadow:2px 2px 0px var(--black);}
+.tl-line{width:2px;flex:1;background:rgba(0,0,0,.1);margin-top:4px;min-height:22px;}
+.tl-dot{width:13px;height:13px;border-radius:50%;background:var(--blue);border:2.5px solid var(--black);box-shadow:2px 2px 0px var(--black);flex-shrink:0;margin-top:9px;}
+.tl-card{flex:1;background:var(--white);border:var(--border);border-radius:14px;padding:14px 17px;box-shadow:var(--shadow);transition:all .1s;max-width:660px;}
+.tl-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lg);}
+.tl-title{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;}
+.tl-desc{font-size:12px;color:#555;margin-top:5px;line-height:1.65;}
+.tl-tag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:10px;font-weight:700;border:1.5px solid var(--black);margin-top:7px;}
+.tag-transport{background:#FFE566;}.tag-food{background:#FF9E7A;}.tag-sight{background:var(--sky);}.tag-hotel{background:var(--mint);}.tag-flight{background:#D4A8FF;}
+
+/* BUDGET */
+.budget-layout{display:grid;grid-template-columns:360px 1fr;min-height:calc(100vh - 116px);}
+.calc-panel{background:var(--dark);border-right:var(--border);padding:22px;position:sticky;top:0;height:calc(100vh - 116px);overflow-y:auto;}
+.cp-title{font-family:'Syne',sans-serif;font-weight:800;color:var(--sky);font-size:15px;margin-bottom:14px;}
+.rate-box{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:12px;padding:11px;margin-bottom:14px;}
+.rate-row{display:flex;justify-content:space-between;color:rgba(168,213,232,.8);font-size:12px;font-weight:600;margin-bottom:4px;}
+.rate-val{font-family:'Syne',sans-serif;font-weight:800;color:var(--mint);}
+.calc-disp{background:var(--black);border:var(--border);border-radius:13px;padding:16px;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:14px;}
+.cd-label{color:var(--sky);font-size:11px;font-weight:600;}
+.cd-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:white;line-height:1.1;}
+.cd-result{color:var(--mint);font-size:14px;font-weight:600;margin-top:4px;}
+.calc-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.cb{background:var(--white);border:var(--border);border-radius:10px;padding:13px 5px;font-family:'Syne',sans-serif;font-size:17px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0px var(--black);transition:all .1s;text-align:center;user-select:none;}
+.cb:active{transform:translate(2px,2px);box-shadow:1px 1px 0px var(--black);}
+.cb:hover{background:var(--sky);}
+.cb.btn-teal{background:var(--teal);color:white;}.cb.btn-teal:hover{background:var(--teal-dark);}
+.cb.btn-dark{background:rgba(255,255,255,.1);color:var(--sky);}.cb.btn-dark:hover{background:rgba(255,255,255,.2);}
+.cb.wide{grid-column:span 2;}
+
+.budget-list{padding:26px 30px;overflow-y:auto;}
+.btotal-card{background:var(--blue);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:18px 22px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;}
+.btotal-label{font-family:'Syne',sans-serif;font-weight:800;color:white;font-size:14px;}
+.btotal-amt{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:white;}
+.b-item{background:var(--white);border:var(--border);border-radius:12px;box-shadow:var(--shadow);padding:13px 17px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;transition:all .1s;}
+.b-item:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow-lg);}
+.b-name{font-weight:700;font-size:14px;}
+.b-sub{font-size:11px;color:#777;margin-top:2px;}
+.b-amt{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--teal);}
+.b-del{background:#FFD0D0;border:var(--border);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;box-shadow:2px 2px 0px var(--black);margin-left:10px;transition:all .1s;}
+.b-del:hover{background:#ffb0b0;}
+
+/* BOOKING */
+.bk-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.bk-section{padding:26px 34px;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:9px;padding-bottom:9px;border-bottom:var(--border);}
+.bk-card{background:var(--white);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:18px;margin-bottom:14px;transition:all .12s;}
+.bk-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-xl);}
+.bk-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.bk-airline{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;}
+.bk-price{background:var(--teal);color:white;border:var(--border);border-radius:9px;padding:4px 12px;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;box-shadow:var(--shadow);}
+.bk-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:#444;padding:3px 0;border-bottom:1px solid rgba(0,0,0,.05);}
+.bk-row:last-of-type{border-bottom:none;}
+.bk-row span:first-child{font-weight:600;color:#999;}
+.bk-row span:last-child{font-weight:700;}
+.bk-btn{display:block;width:100%;background:var(--blue);color:white;border:var(--border);border-radius:11px;padding:11px;text-align:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;cursor:pointer;box-shadow:var(--shadow);text-decoration:none;margin-top:12px;transition:all .1s;letter-spacing:.4px;}
+.bk-btn:hover{background:var(--blue-dark);}
+.bk-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0px var(--black);}
+
+/* CHECKLIST */
+.ck-section{padding:26px 34px;}
+.ck-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.ck-group{background:var(--white);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);overflow:hidden;margin-bottom:16px;}
+.ck-group-hdr{background:var(--dark);color:var(--sky);padding:13px 17px;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;border-bottom:var(--border);}
+.ck-item{display:flex;align-items:center;gap:12px;padding:11px 17px;cursor:pointer;transition:all .1s;border-bottom:1px solid rgba(0,0,0,.06);}
+.ck-item:last-child{border-bottom:none;}
+.ck-item:hover{background:rgba(74,144,196,.06);}
+.ck-box{width:21px;height:21px;border:2.5px solid var(--black);border-radius:6px;background:white;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;box-shadow:2px 2px 0px var(--black);transition:all .1s;}
+.ck-box.checked{background:var(--teal);color:white;border-color:var(--teal);}
+.ck-text{font-weight:600;font-size:13px;flex:1;}
+.ck-text.checked{text-decoration:line-through;color:#bbb;}
+
+/* NOTES */
+.nt-section{padding:26px 34px;}
+.nt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
+.nt-card{border:var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:17px;min-height:155px;cursor:pointer;transition:all .12s;}
+.nt-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0px var(--black);}
+.nt-card.wide{grid-column:span 2;}
+.nt-title{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;margin-bottom:7px;}
+.nt-body{font-size:12px;line-height:1.8;color:rgba(0,0,0,.7);}
+
+/* BOTTOM NAV BAR (mobile + always visible) */
+.bottom-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--dark);border-top:var(--border);
+  z-index:400;box-shadow:0 -4px 0px var(--black);
+}
+.bottom-nav-inner{display:flex;}
+.bn-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:9px 4px 11px;cursor:pointer;
+  font-size:9px;font-weight:700;color:rgba(168,213,232,.55);
+  transition:all .14s;border-right:1.5px solid rgba(255,255,255,.06);gap:3px;
+}
+.bn-item:last-child{border-right:none;}
+.bn-item.active{color:var(--sky);background:rgba(74,144,196,.15);}
+.bn-item:hover{color:var(--sky);}
+.bn-icon{font-size:20px;line-height:1;}
+
+/* ADD BAR */
+.add-bar{
+  display:none;position:fixed;bottom:22px;
+  left:calc(var(--sw) + 22px);right:22px;
+  background:var(--black);color:var(--sky);
+  border:var(--border);border-radius:15px;padding:14px;
+  text-align:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;
+  cursor:pointer;box-shadow:var(--shadow-xl);z-index:100;letter-spacing:1px;
+  transition:all .1s;max-width:640px;
+}
+.add-bar:hover{background:var(--dark);}
+.add-bar:active{transform:translate(4px,4px);box-shadow:2px 2px 0px var(--black);}
+.add-bar.show{display:block;}
+
+/* FLOAT CALC BTN */
+.fcalc-btn{
+  position:fixed;bottom:76px;right:22px;
+  width:58px;height:58px;background:var(--teal);
+  border:var(--border);border-radius:17px;box-shadow:var(--shadow-xl);
+  cursor:pointer;z-index:300;display:flex;align-items:center;justify-content:center;font-size:27px;
+  transition:all .12s;
+}
+.fcalc-btn:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0px var(--black);}
+.fcalc-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0px var(--black);}
+
+/* MODALS */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:600;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--dark);border:var(--border);border-radius:20px;box-shadow:var(--shadow-xl);padding:22px;width:100%;max-width:450px;animation:pop .2s ease;}
+.modal.light{background:var(--white);}
+@keyframes pop{from{transform:scale(.9) translateY(20px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--sky);margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;}
+.modal.light .modal-title{color:var(--black);}
+.modal-x{background:none;border:none;color:#aaa;font-size:19px;cursor:pointer;font-weight:700;padding:0;line-height:1;}
+.modal-x:hover{color:var(--sky);}
+.modal.light .modal-x:hover{color:var(--black);}
+.fg{margin-bottom:12px;}
+.fl{display:block;font-weight:700;font-size:11px;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;color:#777;}
+.fi{width:100%;padding:10px 13px;border:var(--border);border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;background:var(--cream);box-shadow:var(--shadow);outline:none;transition:background .15s;}
+.fi:focus{background:var(--sky);}
+.fs{width:100%;padding:10px 13px;border:var(--border);border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;background:var(--cream);box-shadow:var(--shadow);outline:none;}
+.submit-btn{width:100%;padding:13px;background:var(--blue);color:white;border:var(--border);border-radius:12px;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--shadow-lg);margin-top:5px;transition:all .1s;letter-spacing:.4px;}
+.submit-btn:hover{background:var(--blue-dark);}
+.submit-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0px var(--black);}
+
+/* BACK BTN */
+.back-btn{
+  background:rgba(255,255,255,.22);
+  border:2px solid rgba(255,255,255,.55);
+  color:white;border-radius:10px;
+  padding:8px 18px;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:13px;
+  cursor:pointer;transition:all .12s;white-space:nowrap;
+  position:relative;z-index:10;
+  flex-shrink:0;
+}
+.back-btn:hover{background:rgba(255,255,255,.38);}
+.back-btn:active{transform:translate(2px,2px);}
+.ph-row{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:5;}
+.ph-row .ph-text{flex:1;min-width:0;}
+
+/* empty */
+.empty{text-align:center;padding:48px 20px;opacity:.5;}
+.empty .ei{font-size:50px;}
+.empty p{font-weight:600;margin-top:9px;font-size:13px;line-height:1.6;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  :root{--sw:0px;}
+  .sidebar{display:none;}
+  .m-topbar{display:flex;}
+  .main{margin-left:0;}
+  .bottom-nav{display:block;}
+  .main{padding-bottom:60px;}
+  .add-bar{left:14px;right:14px;bottom:70px;}
+  .fcalc-btn{bottom:75px;right:14px;}
+  .ca,.bk-section,.ck-section,.nt-section,.tl-area,.budget-list{padding:18px 14px;}
+  .ph{padding:18px 16px;}
+  .ph-title{font-size:20px;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .six-grid{grid-template-columns:1fr 1fr;}
+  .gc.wide{grid-column:span 2;}
+  .quick-band{grid-template-columns:1fr 1fr;}
+  .itin-layout{grid-template-columns:1fr;display:block;}
+  .day-panel{position:static;max-height:none;overflow:visible;border-right:none;border-bottom:var(--border);padding:10px 0;display:flex;overflow-x:auto;white-space:nowrap;}
+  .dp-title{display:none;}
+  .day-chip{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:8px 10px;border-left:none;border-bottom:3px solid transparent;flex-shrink:0;}
+  .day-chip.active{border-left-color:transparent;border-bottom-color:var(--blue);}
+  .dc-info{display:none;}
+  .budget-layout{display:block;}
+  .calc-panel{position:static;height:auto;}
+  .ck-cols{grid-template-columns:1fr;}
+  .bk-cols{grid-template-columns:1fr;}
+  .nt-grid{grid-template-columns:1fr 1fr;}
+  .nt-card.wide{grid-column:span 2;}
+}
+@media(max-width:520px){
+  .stat-row{grid-template-columns:1fr;}
+  .nt-grid{grid-template-columns:1fr;}
+  .nt-card.wide{grid-column:span 1;}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE TOP BAR -->
+<div class="m-topbar">
+  <div class="m-logo">🇲🇾 KL TRIP 2025</div>
+  <div class="hamburger" onclick="openMob()">☰</div>
+</div>
+<div class="overlay" id="overlay" onclick="closeMob()"></div>
+<div class="mob-sidebar" id="mobsb"></div>
+
+<!-- SHELL -->
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="mainsb">
+    <div class="sb-logo">
+      <div class="sb-logo-title">🇲🇾 馬來西亞<br>旅遊計劃</div>
+      <div class="sb-logo-sub">10天9夜 · 四人同行</div>
+    </div>
+    <div class="sb-badges">
+      <span class="sb-badge">✈️ 吉隆坡</span>
+      <span class="sb-badge">⛰️ 雲頂</span>
+      <span class="sb-badge">☕ 怡保</span>
+      <span class="sb-badge">🏰 馬六甲</span>
+      <span class="sb-badge">🦁 柔佛</span>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">主選單</div>
+      <div class="nav-item active" id="nav-home" onclick="goTo('home')"><span class="nav-icon">🏠</span>首頁總覽</div>
+      <div class="nav-item" id="nav-itinerary" onclick="goTo('itinerary')"><span class="nav-icon">🗓️</span>行程表</div>
+      <div class="nav-item" id="nav-budget" onclick="goTo('budget')"><span class="nav-icon">💰</span>記帳本</div>
+      <div class="sb-section">資訊</div>
+      <div class="nav-item" id="nav-booking" onclick="goTo('booking')"><span class="nav-icon">✈️</span>機票 &amp; 訂房</div>
+      <div class="nav-item" id="nav-checklist" onclick="goTo('checklist')"><span class="nav-icon">✅</span>行前清單</div>
+      <div class="nav-item" id="nav-notes" onclick="goTo('notes')"><span class="nav-icon">📝</span>旅遊筆記</div>
+    </nav>
+    <div class="sb-footer">
+      <div class="rate-pill">
+        <div class="rate-pill-row"><span>馬幣</span><span class="rate-pill-val">RM1 ≈ NT$7</span></div>
+        <div class="rate-pill-row"><span>美金</span><span class="rate-pill-val">US$1 ≈ NT$32.5</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HOME -->
+    <div id="home" class="screen active">
+      <div class="ph">
+        <div class="ph-title">✈️ 馬來西亞 10天9夜</div>
+        <div class="ph-sub">吉隆坡 · 雪蘭莪 · 雲頂 · 怡保 · 馬六甲 · 柔佛 &nbsp;｜&nbsp; 四人同行旅遊計劃</div>
+      </div>
+      <div class="ca">
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-label">出發倒數</div>
+            <div class="stat-value" id="countdown-days" style="color:var(--blue)">-- 天</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-label">旅行人數</div>
+            <div class="stat-value">4 人</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💸</div>
+            <div class="stat-label">目前花費</div>
+            <div class="stat-value" id="home-total" style="color:var(--teal)">NT$0</div>
+          </div>
+        </div>
+        <div class="six-grid">
+          <div class="gc wide c-blue" onclick="goTo('itinerary')">
+            <div>
+              <div class="gc-icon">🗓️</div>
+              <div class="gc-label">行程表</div>
+              <div class="gc-sub">ITINERARY · 10天完整計劃</div>
+            </div>
+            <div class="trip-strip">
+              <div style="flex:1">
+                <div style="font-size:11px;color:rgba(255,255,255,.8);font-weight:600;">全部10天行程已規劃完成 ✅</div>
+                <div class="prog-bg"><div class="prog-fill"></div></div>
+              </div>
+              <div class="days-box">
+                <span class="days-num" id="home-countdown">--</span>
+                <span class="days-lbl">天後出發</span>
+              </div>
+            </div>
+          </div>
+          <div class="gc c-teal" onclick="goTo('budget')">
+            <div class="gc-icon">💰</div>
+            <div class="gc-label">記帳本</div>
+            <div class="gc-sub">BUDGET TRACKER</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.9);font-weight:800;margin-top:7px;" id="budget-home-val">NT$0</div>
+          </div>
+          <div class="gc c-sky" onclick="goTo('booking')">
+            <div class="gc-icon">✈️</div>
+            <div class="gc-label">機票訂房</div>
+            <div class="gc-sub">FLIGHTS & HOTELS</div>
+          </div>
+          <div class="gc c-mint" onclick="goTo('checklist')">
+            <div class="gc-icon">✅</div>
+            <div class="gc-label">行前清單</div>
+            <div class="gc-sub" id="check-prog-home">0/0 完成</div>
+          </div>
+          <div class="gc c-dark" onclick="goTo('notes')">
+            <div class="gc-icon">📝</div>
+            <div class="gc-label">旅遊筆記</div>
+            <div class="gc-sub">NOTES & TIPS</div>
+          </div>
+          <div class="gc c-yellow" onclick="nextPet()">
+            <div style="font-size:11px;font-weight:700;color:#555;">🐾 旅伴相框</div>
+            <div class="pet-frame" id="pet-frame"><span id="pet-content">🐱</span></div>
+            <div class="pet-dots" id="pet-dots"></div>
+          </div>
+        </div>
+        <div class="quick-band">
+          <div class="qi"><div class="qi-label">馬幣匯率</div><div class="qi-val">RM1 ≈ NT$7</div></div>
+          <div class="qi"><div class="qi-label">時差</div><div class="qi-val">🕐 無時差</div></div>
+          <div class="qi"><div class="qi-label">簽證</div><div class="qi-val">✅ 免簽90天</div></div>
+          <div class="qi"><div class="qi-label">緊急電話</div><div class="qi-val">999 馬來警察</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITINERARY -->
+    <div id="itinerary" class="screen">
+      <div class="ph">
+        <div class="ph-row">
+          <div class="ph-text">
+            <div class="ph-title">🗓️ 行程表</div>
+            <div class="ph-sub">10天9夜完整行程 · 點選左側日期切換</div>
+          </div>
+          <button class="back-btn" onclick="goTo('home')">← 返回首頁</button>
+        </div>
+      </div>
+      <div class="itin-layout">
+        <div class="day-panel" id="day-panel"></div>
+        <div class="tl-area" id="tl-content"></div>
+      </div>
+    </div>
+
+    <!-- BUDGET -->
+    <div id="budget" class="screen">
+      <div class="ph">
+        <div class="ph-row">
+          <div class="ph-text">
+            <div class="ph-title">💰 記帳本</div>
+            <div class="ph-sub">輸入馬幣自動換算台幣 · 記錄旅途每筆花費</div>
+          </div>
+          <button class="back-btn" onclick="goTo('home')">← 返回首頁</button>
+        </div>
+      </div>
+      <div class="budget-layout">
+        <div class="calc-panel">
+          <div class="cp-title">🧮 馬幣計算機</div>
+          <div class="rate-box">
+            <div class="rate-row"><span>RM → TWD</span><span class="rate-val">RM1 = NT$7</span></div>
+            <div class="rate-row"><span>USD → TWD</span><span class="rate-val">US$1 = NT$32.5</span></div>
+          </div>
+          <div class="calc-disp">
+            <div class="cd-label">馬幣輸入 RM</div>
+            <div class="cd-val" id="calc-display-val">0</div>
+            <div class="cd-result" id="calc-result-val">= NT$ 0</div>
+          </div>
+          <div class="calc-btns">
+            <div class="cb" onclick="calcInput('7')">7</div><div class="cb" onclick="calcInput('8')">8</div><div class="cb" onclick="calcInput('9')">9</div><div class="cb btn-dark" onclick="calcInput('del')">⌫</div>
+            <div class="cb" onclick="calcInput('4')">4</div><div class="cb" onclick="calcInput('5')">5</div><div class="cb" onclick="calcInput('6')">6</div><div class="cb btn-dark" onclick="calcInput('clear')">C</div>
+            <div class="cb" onclick="calcInput('1')">1</div><div class="cb" onclick="calcInput('2')">2</div><div class="cb" onclick="calcInput('3')">3</div><div class="cb btn-dark" onclick="calcInput('.')">.</div>
+            <div class="cb wide" onclick="calcInput('0')">0</div><div class="cb btn-teal wide" onclick="addFromCalc()">✚ 記帳</div>
+          </div>
+        </div>
+        <div class="budget-list">
+          <div class="btotal-card">
+            <div><div class="btotal-label">💸 旅途總花費</div><div style="font-size:10px;color:rgba(255,255,255,.65);font-weight:600;margin-top:2px;">TOTAL SPENT</div></div>
+            <div class="btotal-amt" id="budget-total">NT$0</div>
+          </div>
+          <div id="budget-items-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING -->
+    <div id="booking" class="screen">
+      <div class="ph">
+        <div class="ph-row">
+          <div class="ph-text">
+            <div class="ph-title">✈️ 機票 &amp; 訂房</div>
+            <div class="ph-sub">推薦機票、住宿、租車資訊 · 點擊按鈕直接跳轉訂票</div>
+          </div>
+          <button class="back-btn" onclick="goTo('home')">← 返回首頁</button>
+        </div>
+      </div>
+      <div class="bk-section">
+        <div class="bk-cols">
+          <div>
+            <div class="sec-title">✈️ 推薦機票</div>
+            <div class="bk-card">
+              <div class="bk-top"><div><div class="bk-airline">🟥 AirAsia</div><div style="font-size:11px;color:#888;font-weight:600;">桃園(TPE) → 吉隆坡 KLIA2</div></div><div class="bk-price">NT$6,500/人</div></div>
+              <div class="bk-row"><span>航班</span><span>AK188 / AK187</span></div>
+              <div class="bk-row"><span>去程</span><span>07:00 TPE → 11:30 KUL</span></div>
+              <div class="bk-row"><span>回程</span><span>12:30 KUL → 17:00 TPE</span></div>
+              <div class="bk-row"><span>降落機場</span><span>KLIA2</span></div>
+              <div class="bk-row"><span>4人總票價</span><span style="color:var(--teal);font-size:14px;">約 NT$26,000</span></div>
+              <a href="https://www.airasia.com" target="_blank" class="bk-btn">前往 AirAsia 訂票 →</a>
+            </div>
+            <div class="bk-card">
+              <div class="bk-top"><div><div class="bk-airline">🔵 馬來西亞航空</div><div style="font-size:11px;color:#888;font-weight:600;">桃園(TPE) → 吉隆坡 KLIA</div></div><div class="bk-price">NT$11,000/人</div></div>
+              <div class="bk-row"><span>航班</span><span>MH368 / MH367</span></div>
+              <div class="bk-row"><span>去程</span><span>08:45 TPE → 13:15 KUL</span></div>
+              <div class="bk-row"><span>含托運</span><span>✅ 30kg 行李</span></div>
+              <div class="bk-row"><span>4人總票價</span><span style="color:var(--teal);font-size:14px;">約 NT$44,000</span></div>
+              <a href="https://www.malaysiaairlines.com" target="_blank" class="bk-btn" style="background:var(--dark);">前往馬航訂票 →</a>
+            </div>
+            <div class="sec-title" style="margin-top:6px;">🚗 租車</div>
+            <div class="bk-card">
+              <div class="bk-airline" style="margin-bottom:9px;">🚙 Klook 租車（推薦）</div>
+              <div class="bk-row"><span>車型</span><span>Toyota Vios (4人)</span></div>
+              <div class="bk-row"><span>日租</span><span>RM200–250/天</span></div>
+              <div class="bk-row"><span>10天費用</span><span>RM2,000–2,500 ≈ NT$14,000–17,500</span></div>
+              <div class="bk-row"><span>取車</span><span>KLIA2 機場</span></div>
+              <div class="bk-row"><span>需攜帶</span><span>台灣駕照 + 國際駕照</span></div>
+              <div style="background:rgba(74,144,196,.1);border:1.5px solid var(--blue);border-radius:9px;padding:9px;margin-top:10px;font-size:12px;color:#333;line-height:1.6;">⚠️ <strong>注意：</strong>馬來西亞靠左行駛！建議加購全險</div>
+              <a href="https://www.klook.com/activity/car-rental-kuala-lumpur/" target="_blank" class="bk-btn">Klook 租車預訂 →</a>
+            </div>
+          </div>
+          <div>
+            <div class="sec-title">🏨 推薦住宿（4人·9晚）</div>
+            <div class="bk-card">
+              <div class="bk-top"><div><div class="bk-airline">⭐⭐⭐⭐⭐ Pullman KLCC</div><div style="font-size:11px;color:#888;font-weight:600;">吉隆坡 · 雙峰塔旁</div></div><div class="bk-price">RM550/晚</div></div>
+              <div class="bk-row"><span>建議住</span><span>3晚 (Day 1–3)</span></div><div class="bk-row"><span>含早餐</span><span>✅ 自助早餐</span></div>
+              <a href="https://www.agoda.com" target="_blank" class="bk-btn">Agoda 訂房 →</a>
+            </div>
+            <div class="bk-card">
+              <div class="bk-top"><div><div class="bk-airline">⭐⭐⭐ First World Hotel</div><div style="font-size:11px;color:#888;font-weight:600;">雲頂高原 · 山頂</div></div><div class="bk-price">RM300/晚</div></div>
+              <div class="bk-row"><span>建議住</span><span>1晚 (Day 4)</span></div>
+              <a href="https://www.agoda.com" target="_blank" class="bk-btn" style="background:var(--teal);">Agoda 訂房 →</a>
+            </div>
+            <div class="bk-card">
+              <div class="bk-top"><div><div class="bk-airline">⭐⭐⭐ Hotel Excelsior Ipoh</div><div style="font-size:11px;color:#888;font-weight:600;">怡保 · 市區便利</div></div><div class="bk-price">RM180/晚</div></div>
+              <div class="bk-row"><span>建議住</span><span>2晚 (Day 5–6)</span></div>
+              <a href="https://www.agoda.com" target="_blank" class="bk-btn" style="background:var(--dark);">Agoda 訂房 →</a>
+            </div>
+            <div class="bk-card">
+              <div class="bk-top"><div><div class="bk-airline">⭐⭐⭐⭐⭐ Casa del Rio</div><div style="font-size:11px;color:#888;font-weight:600;">馬六甲 · 河畔精品</div></div><div class="bk-price">RM400/晚</div></div>
+              <div class="bk-row"><span>建議住</span><span>2晚 (Day 7–8)</span></div>
+              <a href="https://www.agoda.com" target="_blank" class="bk-btn">Agoda 訂房 →</a>
+            </div>
+            <div class="bk-card">
+              <div class="bk-top"><div><div class="bk-airline">⭐⭐⭐⭐ DoubleTree JB</div><div style="font-size:11px;color:#888;font-weight:600;">柔佛新山 · 市中心</div></div><div class="bk-price">RM320/晚</div></div>
+              <div class="bk-row"><span>建議住</span><span>1晚 (Day 9)</span></div>
+              <div class="bk-row"><span>9晚總估計</span><span style="color:var(--teal);font-size:13px;">NT$24,500–42,000</span></div>
+              <a href="https://www.agoda.com" target="_blank" class="bk-btn" style="background:var(--teal);">Agoda 訂房 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div id="checklist" class="screen">
+      <div class="ph">
+        <div class="ph-row">
+          <div class="ph-text">
+            <div class="ph-title">✅ 行前清單</div>
+            <div class="ph-sub" id="ck-header-sub">點擊項目打勾確認</div>
+          </div>
+          <button class="back-btn" onclick="goTo('home')">← 返回首頁</button>
+        </div>
+      </div>
+      <div class="ck-section"><div class="ck-cols" id="ck-content"></div></div>
+    </div>
+
+    <!-- NOTES -->
+    <div id="notes" class="screen">
+      <div class="ph">
+        <div class="ph-row">
+          <div class="ph-text">
+            <div class="ph-title">📝 旅遊筆記</div>
+            <div class="ph-sub">實用資訊 · 美食推薦 · 省錢秘訣</div>
+          </div>
+          <button class="back-btn" onclick="goTo('home')">← 返回首頁</button>
+        </div>
+      </div>
+      <div class="nt-section"><div class="nt-grid" id="nt-grid"></div></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- BOTTOM NAV BAR -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="bn-item active" id="bn-home" onclick="goTo('home')"><span class="bn-icon">🏠</span>首頁</div>
+    <div class="bn-item" id="bn-itinerary" onclick="goTo('itinerary')"><span class="bn-icon">🗓️</span>行程</div>
+    <div class="bn-item" id="bn-budget" onclick="goTo('budget')"><span class="bn-icon">💰</span>記帳</div>
+    <div class="bn-item" id="bn-booking" onclick="goTo('booking')"><span class="bn-icon">✈️</span>訂票</div>
+    <div class="bn-item" id="bn-checklist" onclick="goTo('checklist')"><span class="bn-icon">✅</span>清單</div>
+    <div class="bn-item" id="bn-notes" onclick="goTo('notes')"><span class="bn-icon">📝</span>筆記</div>
+  </div>
+</nav>
+
+<!-- ADD BAR -->
+<div class="add-bar" id="add-btn">＋ 新增內容</div>
+
+<!-- FLOAT CALC -->
+<div class="fcalc-btn" onclick="openFC()" title="匯率計算機">🧮</div>
+
+<!-- FLOAT CALC MODAL -->
+<div class="modal-bg" id="fc-modal" onclick="closeM('fc-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title"><span>🧮 全域匯率計算機</span><button class="modal-x" onclick="closeM('fc-modal')">✕</button></div>
+    <div class="rate-box">
+      <div class="rate-row"><span>馬幣 RM1</span><span class="rate-val">= NT$7.0</span></div>
+      <div class="rate-row"><span>美金 US$1</span><span class="rate-val">= NT$32.5</span></div>
+      <div class="rate-row"><span>台幣 NT$1</span><span class="rate-val">= RM 0.14</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <div style="background:rgba(74,144,196,.25);border:1.5px solid rgba(74,144,196,.5);border-radius:10px;padding:9px;cursor:pointer;text-align:center;font-weight:700;color:var(--sky);font-size:12px;" onclick="setFCMode('rm')">RM → NT$</div>
+      <div style="background:rgba(46,139,122,.25);border:1.5px solid rgba(46,139,122,.5);border-radius:10px;padding:9px;cursor:pointer;text-align:center;font-weight:700;color:var(--mint);font-size:12px;" onclick="setFCMode('twd')">NT$ → RM</div>
+    </div>
+    <div class="calc-disp" style="min-height:62px;margin-bottom:12px;">
+      <div class="cd-label" id="fc-label">輸入馬幣 RM</div>
+      <div class="cd-val" id="fc-disp" style="font-size:24px;">0</div>
+      <div class="cd-result" id="fc-res">= NT$ 0</div>
+    </div>
+    <div class="calc-btns">
+      <div class="cb" onclick="fcI('7')">7</div><div class="cb" onclick="fcI('8')">8</div><div class="cb" onclick="fcI('9')">9</div><div class="cb btn-dark" onclick="fcI('del')">⌫</div>
+      <div class="cb" onclick="fcI('4')">4</div><div class="cb" onclick="fcI('5')">5</div><div class="cb" onclick="fcI('6')">6</div><div class="cb btn-dark" onclick="fcI('clear')">C</div>
+      <div class="cb" onclick="fcI('1')">1</div><div class="cb" onclick="fcI('2')">2</div><div class="cb" onclick="fcI('3')">3</div><div class="cb btn-dark" onclick="fcI('.')">.</div>
+      <div class="cb wide" onclick="fcI('0')">0</div><div class="cb btn-teal wide" onclick="fcI('eq')">=</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MODAL -->
+<div class="modal-bg" id="add-modal" onclick="closeM('add-modal')">
+  <div class="modal light" onclick="event.stopPropagation()">
+    <div class="modal-title"><span id="add-modal-title">➕ 新增</span><button class="modal-x" onclick="closeM('add-modal')">✕</button></div>
+    <div id="add-modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ========== DATA ==========
+let currentScreen='home';
+let fcMode='rm',fcVal='0',calcVal='0';
+const RATES={rm:7.0,usd:32.5};
+
+const tripDays=[
+  {date:'Day 1',label:'第1天 抵達吉隆坡',city:'吉隆坡',events:[
+    {time:'08:00',icon:'✈️',title:'桃園出發',desc:'AirAsia AK188 桃園(TPE) → 吉隆坡 KLIA2\n攜帶護照、訂位確認信、國際駕照',tag:'flight'},
+    {time:'12:30',icon:'🛬',title:'抵達 KLIA2',desc:'辦理入境·領行李·換馬幣（建議換 RM500/人）\nKLIA Ekspres快鐵前往市區約30分鐘',tag:'transport'},
+    {time:'15:00',icon:'🏨',title:'入住酒店｜吉隆坡',desc:'ibis Styles KL Monash（推薦）\n辦理入住·休息整頓',tag:'hotel'},
+    {time:'18:30',icon:'🍜',title:'茨廠街夜市',desc:'Petaling Street（唐人街）夜市\n必試：Char Kway Teow、椰漿飯、叻沙',tag:'food'},
+    {time:'20:30',icon:'🌃',title:'雙峰塔夜景初探',desc:'KLCC公園散步·遠觀雙峰塔燈光\n免費·噴水池景色一流',tag:'sight'},
+  ]},
+  {date:'Day 2',label:'第2天 吉隆坡精華',city:'吉隆坡+雪蘭莪',events:[
+    {time:'08:30',icon:'🦅',title:'黑風洞 Batu Caves',desc:'雪蘭莪·272彩色石梯·印度廟宇\n免費入場，衣著端莊，早去人少！',tag:'sight'},
+    {time:'11:30',icon:'🍛',title:'午餐｜印度香蕉葉料理',desc:'Banana Leaf Rice\n道地印度料理，RM15–25/人',tag:'food'},
+    {time:'13:30',icon:'🏛️',title:'獨立廣場 Merdeka Square',desc:'馬來西亞獨立宣告地標\n蘇丹阿都沙末大廈打卡·免費',tag:'sight'},
+    {time:'15:30',icon:'🗼',title:'KL塔 Menara KL',desc:'觀景台套票 RM55/人（Klook有折扣）\n日落前登塔風景最美！',tag:'sight'},
+    {time:'19:00',icon:'🍺',title:'Changkat Bukit Bintang',desc:'吉隆坡著名酒吧街\n晚餐·夜生活·氣氛熱鬧',tag:'food'},
+  ]},
+  {date:'Day 3',label:'第3天 吉隆坡購物',city:'吉隆坡',events:[
+    {time:'10:00',icon:'🛍️',title:'Pavilion KL 購物',desc:'Bukit Bintang購物天堂\nH&M、Zara、本地品牌·高端品牌',tag:'sight'},
+    {time:'13:00',icon:'🍱',title:'午餐｜Lot 10 Hutong',desc:'美食廣場老字號小食\n傳統KL美食，RM15–30',tag:'food'},
+    {time:'15:00',icon:'🏢',title:'Suria KLCC + 雙峰塔天橋',desc:'天橋門票 RM84.80/人，建議提前網上預訂',tag:'sight'},
+    {time:'18:00',icon:'🌅',title:'KLCC公園黃昏',desc:'湖濱公園免費散步\n雙峰塔倒影打卡最佳時機',tag:'sight'},
+    {time:'20:00',icon:'🍜',title:'Jalan Alor 夜市燒烤街',desc:'必吃：蛤蜊米粉、烤雞翅、BBQ海鮮\nRM20–50/人',tag:'food'},
+  ]},
+  {date:'Day 4',label:'第4天 雲頂高原',city:'雲頂 Genting',events:[
+    {time:'09:00',icon:'🚗',title:'驅車前往雲頂',desc:'吉隆坡→雲頂約1小時\n山路蜿蜒，沿途風景優美',tag:'transport'},
+    {time:'10:30',icon:'🚡',title:'Awana SkyWay 纜車',desc:'世界最長纜車之一！RM16/人\n俯瞰雨林·雲霧繚繞超夢幻',tag:'sight'},
+    {time:'12:00',icon:'🍽️',title:'午餐｜雲頂山頂',desc:'Resorts World Genting 美食廣場\nRM20–40/人',tag:'food'},
+    {time:'14:00',icon:'🎡',title:'Resorts World Genting',desc:'購物·娛樂·主題公園·室內景點\n27°C涼爽山氣！',tag:'sight'},
+    {time:'21:00',icon:'🏨',title:'入住雲頂酒店',desc:'First World Hotel（山頂，超便利）\nRM250–400/晚，氣溫涼爽好眠',tag:'hotel'},
+  ]},
+  {date:'Day 5',label:'第5天 怡保',city:'怡保 Ipoh',events:[
+    {time:'09:00',icon:'🚗',title:'雲頂→怡保',desc:'車程約2.5小時\n途中欣賞高原→平原風景變化',tag:'transport'},
+    {time:'12:00',icon:'☕',title:'怡保老街白咖啡',desc:'南香茶室、老黃白咖啡（百年老店）\n怡保白咖啡發源地！RM5–8',tag:'food'},
+    {time:'13:30',icon:'🍗',title:'豆芽雞午餐',desc:'怡保名菜：豆芽雞+燜豬腳飯\nRM20–30/人',tag:'food'},
+    {time:'15:00',icon:'🗿',title:'霹靂洞 Perak Tong',desc:'石灰岩洞內的壯觀佛教廟，免費\n爬至洞頂俯瞰怡保全景',tag:'sight'},
+    {time:'17:00',icon:'🛺',title:'Gunung Lang石灰岩公園',desc:'乘船遊湖·石灰岩地貌\nRM3/人，下午光線最美',tag:'sight'},
+    {time:'19:30',icon:'🍜',title:'怡保老街夜遊',desc:'老城區壁畫街散步\n宵夜：炒貴刁、沙嗲、芋頭糕',tag:'food'},
+    {time:'21:00',icon:'🏨',title:'入住怡保酒店',desc:'Hotel Excelsior Ipoh（推薦）\nRM150–220/晚',tag:'hotel'},
+  ]},
+  {date:'Day 6',label:'第6天 怡保深遊',city:'怡保 Ipoh',events:[
+    {time:'09:00',icon:'🎨',title:'怡保老街壁畫打卡',desc:'創意塗鴉藝術壁畫\n大和街 & 老甘榜街（免費）',tag:'sight'},
+    {time:'10:30',icon:'☕',title:'白咖啡館閒逛',desc:'Concord Road沿途咖啡館\n嘗試各家白咖啡比較風味',tag:'food'},
+    {time:'12:00',icon:'🍲',title:'午餐｜砂煲雞飯',desc:'怡保著名砂煲雞飯\nRM15–25/人',tag:'food'},
+    {time:'14:00',icon:'🏛️',title:'Time Tunnel博物館',desc:'懷舊老物件·老照片展覽\n門票 RM10',tag:'sight'},
+    {time:'16:00',icon:'🏊',title:'酒店泳池放鬆',desc:'休息整頓·準備馬六甲行程',tag:'hotel'},
+    {time:'19:00',icon:'🍱',title:'晚餐｜怡保炒粿條',desc:'怡保老字號炒粿條名店\nRM10–15/人',tag:'food'},
+  ]},
+  {date:'Day 7',label:'第7天 馬六甲',city:'馬六甲 Malacca',events:[
+    {time:'08:30',icon:'🚗',title:'怡保→馬六甲',desc:'車程約3.5小時（途經吉隆坡外環）\n中途R&R服務區休息',tag:'transport'},
+    {time:'13:00',icon:'🏰',title:'荷蘭廣場 Dutch Square',desc:'紅色建築群·世界文化遺產\n必拍：紅屋Stadthuys·免費',tag:'sight'},
+    {time:'14:00',icon:'🏯',title:'A Famosa 古堡遺址',desc:'16世紀葡萄牙古堡·山丘頂俯瞰全城\n免費',tag:'sight'},
+    {time:'16:00',icon:'🎡',title:'Menara Taming Sari旋轉塔',desc:'360°馬六甲全景·RM31/人\n下午海峽夕陽最美！',tag:'sight'},
+    {time:'18:00',icon:'🏨',title:'入住馬六甲酒店',desc:'Casa del Rio Melaka 或 Hallmark Hotel\nRM150–500/晚',tag:'hotel'},
+    {time:'20:00',icon:'🛍️',title:'雞場街 Jonker Street夜市',desc:'必吃：煎蕊·娘惹糕·榴槤冰淇淋\n週末最熱鬧',tag:'food'},
+  ]},
+  {date:'Day 8',label:'第8天 馬六甲深遊',city:'馬六甲→柔佛',events:[
+    {time:'09:30',icon:'🏛️',title:'娘惹文化館 Baba & Nyonya',desc:'150年歷史峇峇娘惹豪宅\nRM25/人（週二休館）',tag:'sight'},
+    {time:'11:30',icon:'🍲',title:'午餐｜娘惹料理',desc:'道地Nyonya Food\nRM25–40/人，文化體驗',tag:'food'},
+    {time:'13:30',icon:'⛵',title:'馬六甲河遊船 River Cruise',desc:'沿河欣賞兩岸壁畫與建築\nRM15/人，推薦夜間遊船',tag:'sight'},
+    {time:'15:30',icon:'🛍️',title:'雞場街下午購物',desc:'手工藝品·娘惹瓷器·土特產',tag:'sight'},
+    {time:'18:00',icon:'🚗',title:'馬六甲→柔佛新山',desc:'車程約2.5小時\n沿途南部海岸風景',tag:'transport'},
+    {time:'21:00',icon:'🏨',title:'入住柔佛酒店',desc:'DoubleTree by Hilton JB（推薦）\nRM280–380/晚',tag:'hotel'},
+  ]},
+  {date:'Day 9',label:'第9天 柔佛新山',city:'柔佛 Johor Bahru',events:[
+    {time:'09:30',icon:'🌆',title:'Skyscape觀景台',desc:'Menara JLand 34樓·俯瞰新山+新加坡\nRM25，可遠眺兩國分界',tag:'sight'},
+    {time:'11:00',icon:'🏛️',title:'柔佛華人文化館',desc:'柔佛華人百年歷史\n門票 RM6（樓上）',tag:'sight'},
+    {time:'13:00',icon:'🍖',title:'午餐｜肉骨茶',desc:'柔佛道地肉骨茶\nRM20–30/人，藥材湯頭超補',tag:'food'},
+    {time:'15:00',icon:'🛍️',title:'City Square / Aeon Mall 購物',desc:'最後大採購！電子產品·服飾·伴手禮',tag:'sight'},
+    {time:'18:00',icon:'🍜',title:'晚餐｜海南雞飯',desc:'柔佛著名海南雞飯\nRM15–20/人',tag:'food'},
+    {time:'20:00',icon:'🦁',title:'可選：LEGOLAND',desc:'（有小孩推薦）門票 RM185/人',tag:'sight'},
+  ]},
+  {date:'Day 10',label:'第10天 返台',city:'柔佛→台灣',events:[
+    {time:'08:00',icon:'🌅',title:'最後早餐',desc:'酒店附近Mamak攤\nRoti Canai + Teh Tarik，道別馬來西亞',tag:'food'},
+    {time:'09:30',icon:'🏪',title:'最後採購',desc:'Mydin超市 / 便利店\n帶：白咖啡粉、榴槤糖、肉乾、茶包',tag:'sight'},
+    {time:'11:00',icon:'🚗',title:'前往吉隆坡機場',desc:'柔佛→KLIA2約3.5小時\n或取道新加坡樟宜機場（約1小時）',tag:'transport'},
+    {time:'14:30',icon:'🛂',title:'機場辦理登機',desc:'提前3小時到達·還租車\nKLIA2辦理AirAsia登機',tag:'transport'},
+    {time:'17:30',icon:'✈️',title:'返台班機',desc:'AirAsia AK187 KLIA2 → 桃園\n飛行約4.5小時，預計21:00抵台',tag:'flight'},
+  ]},
+];
+
+let curDay=0;
+
+let checklistData={
+  '📄 重要文件':['護照（效期6個月以上）','國際駕照','台灣駕照','訂位確認信（機票）','訂房確認信','旅遊保險單','緊急聯絡電話備忘'],
+  '💊 健康準備':['防蚊液（熱帶必備！）','防曬乳 SPF50+','個人常備藥','止瀉藥','面紙/濕紙巾','口罩備用'],
+  '🔌 電子設備':['英式三腳插頭轉接器','行動電源 (≥10000mAh)','手機充電線','相機/記憶卡','耳機'],
+  '👗 衣物':['輕薄透氣衣物（熱帶氣候）','雨傘/輕便雨衣（常午後雷陣雨）','舒適步行鞋','入廟端莊衣物','夾腳拖鞋'],
+  '📱 App準備':['安裝 Grab（叫車）','安裝 Google Maps（離線地圖）','安裝 Agoda/Booking','安裝 XE Currency（匯率）','網路漫遊/購買SIM卡'],
+};
+let checkStates={};
+
+const notesData=[
+  {bg:'#A8D5E8',wide:true,title:'🍜 必吃美食清單',body:'• Nasi Lemak 椰漿飯（馬來西亞國民美食）\n• Char Kway Teow 炒粿條（夜市必吃）\n• Roti Canai 烤薄餅（早餐首選，RM2–4）\n• 榴槤甜點·榴槤班戟·泡芙\n• 怡保白咖啡（Ipoh Old White Coffee）\n• 肉骨茶（柔佛/KL·藥材豬骨湯）\n• 娘惹料理（馬六甲必嘗）'},
+  {bg:'#7EC8B8',title:'📍 交通攻略',body:'• Grab最方便（馬版Uber）\n• LRT/MRT地鐵覆蓋KL\n• KLIA Ekspres快鐵接機場\n• 自駕靠左行駛！\n• Touch n Go 交通卡'},
+  {bg:'#FFE566',title:'💡 省錢秘訣',body:'• Klook買景點折扣票\n• 午餐時段有套餐優惠\n• 7-11便利店超便宜\n• 免費：湖濱公園·獨立廣場·黑風洞\n• Shopee Mall本地購物'},
+  {bg:'#D4A8FF',title:'🌡️ 天氣提醒',body:'• 全年27–34°C，濕熱\n• 午後雷陣雨常見\n• 進廟宇要脫鞋\n• 馬來西亞靠左行駛！\n• 插頭：英式3腳（需轉接）'},
+  {bg:'#FFD0A0',title:'🚨 緊急聯絡',body:'• 馬來西亞警察/急救：999\n• 台灣AIT吉隆坡：\n  +603-2148-5000\n• 旅遊保險客服電話備查'},
+  {bg:'#C8E6C9',title:'🛍️ 必買伴手禮',body:'• Old Town白咖啡\n• Beryl\'s巧克力\n• 榴槤糖/榴槤餅乾\n• Boh茶包\n• 土著工藝品\n• Mydin超市零食'},
+];
+
+let budgetItems=[];
+const pets=['🐱','🐶','🐰','🐻','🦊','🐼','🦁'];
+let petIdx=0;
+
+// ========== INIT ==========
+function init(){
+  renderDayPanel(); renderTimeline(0);
+  renderChecklist(); renderNotes();
+  renderBudgetList(); updateCountdown();
+  renderPetDots();
+}
+function updateCountdown(){
+  const d=Math.ceil((new Date('2025-07-01')-new Date())/(864e5));
+  const t=d>0?d:'出发！';
+  ['countdown-days','home-countdown'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent=d>0?d+' 天':t;
+  });
+}
+
+// ========== NAV ==========
+function goTo(s){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  document.getElementById(s).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('#nav-'+s).forEach(el=>el.classList.add('active'));
+  document.querySelectorAll('.bn-item').forEach(el=>el.classList.remove('active'));
+  const bn=document.getElementById('bn-'+s);
+  if(bn) bn.classList.add('active');
+  currentScreen=s;
+  const ab=document.getElementById('add-btn');
+  if(['itinerary','budget','notes'].includes(s)){
+    ab.classList.add('show');
+    ab.textContent=s==='itinerary'?'＋ 新增行程':s==='budget'?'＋ 手動新增支出':'＋ 新增筆記';
+  }else ab.classList.remove('show');
+  closeMob();
+  window.scrollTo(0,0);
+}
+
+// ========== ITINERARY ==========
+function renderDayPanel(){
+  document.getElementById('day-panel').innerHTML=
+    '<div class="dp-title">選擇日期</div>'+
+    tripDays.map((d,i)=>`
+      <div class="day-chip ${i===curDay?'active':''}" onclick="selDay(${i})">
+        <div class="dc-num">${i+1}</div>
+        <div class="dc-info"><div class="dc-label">${d.label}</div><div class="dc-city">${d.city}</div></div>
+      </div>`).join('');
+}
+function selDay(i){curDay=i;renderDayPanel();renderTimeline(i);document.getElementById('tl-content')?.scrollTo(0,0);}
+function renderTimeline(i){
+  const d=tripDays[i];
+  document.getElementById('tl-content').innerHTML=`
+    <div class="tl-day-hdr">
+      <span class="tl-day-badge">${d.date}</span>
+      <span>${d.label.split(' ').slice(1).join(' ')}</span>
+      <span class="tl-city-tag">📍 ${d.city}</span>
+    </div>
+    ${d.events.map((e,ei)=>`
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">${e.time}</div>
+          ${ei<d.events.length-1?'<div class="tl-line"></div>':''}
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;margin-top:20px;margin-right:8px;">
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-title">${e.icon} ${e.title}</div>
+          <div class="tl-desc">${e.desc.replace(/\n/g,'<br>')}</div>
+          <span class="tl-tag tag-${e.tag}">${{flight:'✈️ 航班',transport:'🚗 交通',food:'🍜 飲食',sight:'📸 景點',hotel:'🏨 住宿'}[e.tag]||e.tag}</span>
+        </div>
+      </div>`).join('')}
+  `;
+}
+
+// ========== BUDGET ==========
+function calcInput(v){
+  if(v==='clear')calcVal='0';
+  else if(v==='del')calcVal=calcVal.length>1?calcVal.slice(0,-1):'0';
+  else if(v==='.'&&calcVal.includes('.'))return;
+  else if(calcVal==='0'&&v!=='.')calcVal=v;
+  else calcVal+=v;
+  updCD();
+}
+function updCD(){
+  document.getElementById('calc-display-val').textContent='RM '+calcVal;
+  const t=(parseFloat(calcVal)*RATES.rm).toFixed(0);
+  document.getElementById('calc-result-val').textContent='= NT$ '+(isNaN(t)?'0':parseInt(t).toLocaleString());
+}
+function addFromCalc(){
+  const rm=parseFloat(calcVal);if(isNaN(rm)||rm<=0)return;
+  const name=prompt('支出項目名稱？','購物')||'支出';
+  budgetItems.unshift({id:Date.now(),name,rm,twd:Math.round(rm*RATES.rm),date:new Date().toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})});
+  calcVal='0';updCD();renderBudgetList();
+}
+function renderBudgetList(){
+  const tot=budgetItems.reduce((s,i)=>s+i.twd,0);
+  ['budget-total','home-total','budget-home-val'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.textContent='NT$'+tot.toLocaleString();
+  });
+  const c=document.getElementById('budget-items-list');
+  if(!budgetItems.length){c.innerHTML='<div class="empty"><div class="ei">💸</div><p>還沒有記帳記錄<br>使用左側計算機輸入後點「✚ 記帳」</p></div>';return;}
+  c.innerHTML=budgetItems.map(it=>`
+    <div class="b-item">
+      <div style="flex:1"><div class="b-name">${it.name}</div><div class="b-sub">RM ${it.rm} · ${it.date}</div></div>
+      <div class="b-amt">NT$${it.twd.toLocaleString()}</div>
+      <div class="b-del" onclick="delB(${it.id})">✕</div>
+    </div>`).join('');
+}
+function delB(id){budgetItems=budgetItems.filter(i=>i.id!==id);renderBudgetList();}
+
+// ========== FLOAT CALC ==========
+function openFC(){fcVal='0';updFC();document.getElementById('fc-modal').classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+function setFCMode(m){fcMode=m;fcVal='0';document.getElementById('fc-label').textContent=m==='rm'?'輸入馬幣 RM':'輸入台幣 NT$';updFC();}
+function fcI(v){
+  if(v==='clear')fcVal='0';
+  else if(v==='del')fcVal=fcVal.length>1?fcVal.slice(0,-1):'0';
+  else if(v==='eq'){updFC();return;}
+  else if(v==='.'&&fcVal.includes('.'))return;
+  else if(fcVal==='0'&&v!=='.')fcVal=v;
+  else fcVal+=v;
+  updFC();
+}
+function updFC(){
+  document.getElementById('fc-disp').textContent=fcMode==='rm'?'RM '+fcVal:'NT$ '+fcVal;
+  const n=parseFloat(fcVal);if(isNaN(n))return;
+  document.getElementById('fc-res').textContent=fcMode==='rm'?'= NT$ '+Math.round(n*RATES.rm).toLocaleString():'= RM '+(n/RATES.rm).toFixed(2);
+}
+
+// ========== CHECKLIST ==========
+function renderChecklist(){
+  let tot=0,done=0,html='';
+  for(const[g,items]of Object.entries(checklistData)){
+    let gh=`<div class="ck-group"><div class="ck-group-hdr">${g}</div>`;
+    items.forEach((item,idx)=>{
+      const k=g+'_'+idx;if(!checkStates[k])checkStates[k]=false;
+      const c=checkStates[k];tot++;if(c)done++;
+      gh+=`<div class="ck-item" onclick="togCk('${k}')"><div class="ck-box ${c?'checked':''}">${c?'✓':''}</div><div class="ck-text ${c?'checked':''}">${item}</div></div>`;
+    });
+    gh+='</div>';html+=gh;
+  }
+  document.getElementById('ck-content').innerHTML=html;
+  const p=`${done}/${tot} 完成`;
+  ['check-prog-home','ck-header-sub'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=id==='ck-header-sub'?p+' · 點擊項目打勾':p;});
+}
+function togCk(k){checkStates[k]=!checkStates[k];renderChecklist();}
+
+// ========== NOTES ==========
+function renderNotes(){
+  document.getElementById('nt-grid').innerHTML=notesData.map(n=>`
+    <div class="nt-card ${n.wide?'wide':''}" style="background:${n.bg}">
+      <div class="nt-title">${n.title}</div>
+      <div class="nt-body">${n.body.replace(/\n/g,'<br>')}</div>
+    </div>`).join('');
+}
+
+// ========== PET ==========
+function renderPetDots(){
+  document.getElementById('pet-dots').innerHTML=pets.map((_,i)=>`<div class="pet-dot ${i===petIdx?'active':''}" onclick="event.stopPropagation();setPet(${i})"></div>`).join('');
+}
+function nextPet(){petIdx=(petIdx+1)%pets.length;document.getElementById('pet-content').textContent=pets[petIdx];renderPetDots();}
+function setPet(i){petIdx=i;document.getElementById('pet-content').textContent=pets[i];renderPetDots();}
+
+// ========== ADD MODAL ==========
+document.getElementById('add-btn').addEventListener('click',()=>{
+  const t=document.getElementById('add-modal-title'),c=document.getElementById('add-modal-content');
+  if(currentScreen==='budget'){
+    t.textContent='➕ 手動新增支出';
+    c.innerHTML=`<div class="fg"><label class="fl">支出名稱</label><input class="fi" id="m-name" placeholder="例：餐廳、景點票..."></div><div class="fg"><label class="fl">金額（馬幣 RM）</label><input class="fi" id="m-rm" type="number" placeholder="例：50"></div><button class="submit-btn" onclick="subB()">✚ 新增記帳</button>`;
+  }else if(currentScreen==='notes'){
+    t.textContent='📝 新增筆記';
+    c.innerHTML=`<div class="fg"><label class="fl">標題</label><input class="fi" id="m-nt" placeholder="筆記標題"></div><div class="fg"><label class="fl">內容</label><textarea class="fi" id="m-nb" rows="4" placeholder="筆記內容..."></textarea></div><button class="submit-btn" onclick="subN()">✚ 新增筆記</button>`;
+  }else if(currentScreen==='itinerary'){
+    t.textContent='🗓️ 新增行程';
+    c.innerHTML=`<div class="fg"><label class="fl">天數</label><select class="fs" id="m-day">${tripDays.map((d,i)=>`<option value="${i}">${d.label}</option>`).join('')}</select></div><div class="fg"><label class="fl">時間</label><input class="fi" id="m-time" placeholder="14:00"></div><div class="fg"><label class="fl">活動名稱</label><input class="fi" id="m-it" placeholder="例：參觀博物館"></div><div class="fg"><label class="fl">說明</label><input class="fi" id="m-id" placeholder="備注..."></div><button class="submit-btn" onclick="subI()">✚ 新增行程</button>`;
+  }
+  document.getElementById('add-modal').classList.add('open');
+});
+function subB(){const n=document.getElementById('m-name').value||'支出',rm=parseFloat(document.getElementById('m-rm').value);if(isNaN(rm)||rm<=0){alert('請輸入正確金額');return;}budgetItems.unshift({id:Date.now(),name:n,rm,twd:Math.round(rm*RATES.rm),date:new Date().toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})});renderBudgetList();closeM('add-modal');}
+function subN(){const t=document.getElementById('m-nt').value||'新筆記',b=document.getElementById('m-nb').value||'';const cols=['#FFE566','#D4A8FF','#FFD0A0','#C8E6C9','#A8D5E8'];notesData.push({bg:cols[Math.floor(Math.random()*cols.length)],title:'📌 '+t,body:b});renderNotes();closeM('add-modal');}
+function subI(){const di=parseInt(document.getElementById('m-day').value),time=document.getElementById('m-time').value||'00:00',title=document.getElementById('m-it').value||'新增活動',desc=document.getElementById('m-id').value||'';tripDays[di].events.push({time,icon:'📌',title,desc,tag:'sight'});tripDays[di].events.sort((a,b)=>a.time.localeCompare(b.time));selDay(di);closeM('add-modal');}
+
+// ========== MOBILE NAV ==========
+function openMob(){
+  document.getElementById('mobsb').innerHTML=document.getElementById('mainsb').innerHTML;
+  document.getElementById('mobsb').querySelectorAll('.nav-item').forEach(el=>{
+    const id=el.id?.replace('nav-','');
+    if(id)el.onclick=()=>goTo(id);
+  });
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('mobsb').classList.add('open');
+}
+function closeMob(){
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('mobsb').classList.remove('open');
+}
+
+init();
+</script>
+</body>
+</html>
